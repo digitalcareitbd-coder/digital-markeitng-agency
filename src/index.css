@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+
+  --color-brand-purple: #7C3AED;
+  --color-brand-violet: #8B5CF6;
+  --color-brand-navy: #0F172A;
+  --color-brand-indigo: #1E1B4B;
+  --color-brand-teal: #2DD4BF;
+  --color-brand-gold: #FBBF24;
+  --color-brand-amber: #F59E0B;
+
+  --animate-gradient: gradient 8s linear infinite;
+  --animate-carousel: carousel 40s linear infinite;
+}
+
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes carousel {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@layer base {
+  body {
+    @apply bg-brand-navy text-slate-200 antialiased selection:bg-violet-500 selection:text-white;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.glass {
+  @apply backdrop-blur-xl bg-slate-900/40 border border-white/10;
+}
+
+.glass-dark {
+  @apply backdrop-blur-2xl bg-black/40 border border-white/5;
+}
+
+.glow-purple {
+  box-shadow: 0 0 40px -5px rgba(124, 58, 237, 0.5);
+}
+
+.glow-purple:hover {
+  box-shadow: 0 0 60px -5px rgba(124, 58, 237, 0.7);
+}
+
+.mesh-gradient {
+  background: radial-gradient(at 0% 0%, rgba(49, 46, 129, 0.3) 0px, transparent 50%),
+              radial-gradient(at 100% 100%, rgba(91, 33, 182, 0.2) 0px, transparent 50%),
+              radial-gradient(at 100% 0%, rgba(19, 78, 74, 0.1) 0px, transparent 50%);
+}
